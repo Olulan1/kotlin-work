@@ -17,9 +17,6 @@ fun isValidTriangle(shape: Triangle): Boolean {
 	return isIt
 }
 fun triangleArea(shape: Triangle): Double {
-	if (!isValidTriangle(shape)) {
-		throw IllegalArgumentException("This ain't a triangle!")
-	}
 	val (s1,s2,s3) = shape
 	var s = (s1+s2+s3)
 	s = s*0.5

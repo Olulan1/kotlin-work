@@ -17,4 +17,17 @@ class MedianTest : FreeSpec({
     }
 
     // Write four more tests here
+    
+    "Validate for list size 1" {
+    	median(listOf(1f)) shouldBe Pair(1f, null)
+    }
+    "Validate correct median for an odd length list" {
+    	median(listOf(8f, 3f, 1f, 6f, 4f)) shouldBe Pair(4f, null)
+    }
+    "Validate correct median for an even length list" {
+    	median(listOf(2f, 5f, 3f, 6f)) shouldBe Pair(3f, 5f)
+    }
+    "Check to see if order matters" {
+    	median(listOf(8f, 2f, 5f, 1f, 4f, 3f).shuffled()) shouldBe Pair(3f, 4f)
+    }
 })
