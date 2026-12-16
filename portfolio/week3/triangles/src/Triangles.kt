@@ -17,7 +17,7 @@ fun isValidTriangle(shape: Triangle): Boolean {
 	return isIt
 }
 fun triangleArea(shape: Triangle): Double {
-	if (!isValidTriangle(shape)) {
+	if (!isValidTriangle(shape)) { // could use require check
 		throw IllegalArgumentException("This ain't a triangle!")
 	}
 	val (s1,s2,s3) = shape
