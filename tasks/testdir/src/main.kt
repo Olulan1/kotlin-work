@@ -46,7 +46,7 @@ greet("Joe")   // prints Hello Joe!
 */
 
 fun processCsvFile(filename: String, skip: Int = 0, separator: Char = ',') {
-    ...
+    println("CSV PROCESSED")
 }
 
 /*
@@ -82,4 +82,77 @@ fun main(args: Array<String>) {
 	}
 }
 
+*/
+
+/*
+Extension functions
+- a function that we ‘plug in’ to an existing data type in order to extend its capabilities in some way.
+-> in other languages we would achieve this by using inheritance to create a specialized version of an existing type
+ |-> The desired behaviour would be implemented as a member function (method) of this new type
+ |-> kotlin supports methods, but has the easier alternative: extension functions
+    -> which is useful when all we want to do is add a small piece of functionality to an existing type
+    -> Also, some types will explicitly deny us permission to extend them via inheritance. 
+       In such cases, extension functions are our only option for adding functionality to the type.
+*/
+
+/*
+"Is this int odd or not?" check, 3 lines
+
+    if (n % 2 != 0) {
+        ...
+    }
+
+Func ver, 1 line(s)*/
+fun isOdd(n: Int) = n % 2 != 0
+/*
+Which then becomes used:
+
+if (isOdd(n)) {
+    ...
+}
+
+3rd option tho
+We could think of testing for oddness as part of the behaviour of the Int type. 
+This suggests a slightly different implementation, as an extension function of Int.
+This is very easy to do:
+    fun Int.isOdd() = this % 2 != 0
+3 steps to cause this an extension function:
+
+1. The name of the type being extended must be used as a prefix to the function name, 
+with the two names separated by the period character (i.e., Int.isOdd)
+
+2. The parameter list is now empty, because the integer value is no longer passed in 
+as a function argument; instead it is the receiver of the function call
+
+3. Within the function body, the receiver of the call is referenced as ```this```
+The extension function is then used like so:
+
+if (n.isOdd()) {
+    ...
+}
+    the "Int" type/library has now been extended with a new capability. You can now "ask" 
+    an int value whether it is odd anywhere in your code.
+*/
+
+// Extension properties
+
+/*
+Oddness is an intrinsic quality of integers, so it would be nice if it could 
+be implemented as a property of integers,  rather than requiring an explicit function call. 
+This is also fairly easy to do:
+*/
+val Int.isOdd: Boolean get() = this % 2 != 0
+/*
+Differences between this and the extension function:
+
+- We define it using val rather than fun
+- We specify the property’s type (Boolean, in this case) explicitly
+- We use get() to define the ‘getter function’ that retrieves the value of the property
+
+Making isOdd an extension property rather than an extension function allows us to omit the parentheses, 
+which feels simpler and more natural:
+
+if (n.isOdd) {
+    ...
+}
 */
