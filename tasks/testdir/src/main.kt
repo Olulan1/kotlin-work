@@ -156,3 +156,45 @@ if (n.isOdd) {
     ...
 }
 */
+/*
+* Infix notation is a particular way of calling an extension function or member function, 
+in which the call operator (the dot) and the parentheses are omitted. 
+This can help to make the code more readable.
+
+You’ve already seen an example of this:
+
+for (n in 10 downTo 1) {
+    ...
+}
+    ->  10 downTo 1 is infix notation for the call 10.downTo(1), which invokes the downTo() extension function on the value 10,
+    passing it an argument of 1. 
+    This function call returns an integer progression representing the sequence 10, 9, 8, ... 2, 1.
+
+// Infix notation
+To create an infix notation, begin its definition with the keyword 
+                            infix
+Note, your function must: 
+    Be an extension function or member function
+    Have a single parameter, for which an argument is always supplied
+    
+// Example
+Here's an extension function for strings: longerThan().
+This function returns true if the receiver contains more characters than the string supplied as an argument:
+    fun String.longerThan(str: String) = this.length > str.length
+
+This function could be used on two strings a and b like so:
+
+    if (a.longerThan(b)) {
+        ...
+    }
+
+To enable the use of infix notation here, all we need to do is add the infix keyword to the start of the function definition:
+
+infix fun String.longerThan(str: String) = this.length > str.length
+
+Now the function call can be simplified to
+
+if (a longerThan b) {
+    ...
+}
+*/
